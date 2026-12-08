@@ -1,0 +1,33 @@
+# Throwaway stack to try the backup: Postgres, MariaDB, a bind mount, a named volume.
+name: demo
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres
+    environment:
+      POSTGRES_PASSWORD: demo
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  mariadb:
+    image: mariadb:11.4
+    container_name: mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: demo
+      MARIADB_DATABASE: shop
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+  web:
+    image: nginx:1.27-alpine
+    container_name: web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./data:/usr/share/nginx/html:ro   # bind mount
+      - uploads:/uploads                  # named volume
+
+volumes:
+  pgdata:
+  mariadb_data:
+  uploads:

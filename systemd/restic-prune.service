@@ -1,0 +1,10 @@
+[Unit]
+Description=Restic retention, prune and check
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=@ROOT@/scripts/04-prune.sh
+Nice=10
+IOSchedulingClass=idle

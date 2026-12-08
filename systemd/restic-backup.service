@@ -1,0 +1,10 @@
+[Unit]
+Description=Restic Docker backup (dump, backup)
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=@ROOT@/scripts/03-backup.sh
+Nice=10
+IOSchedulingClass=idle

@@ -1,0 +1,15 @@
+# Image layers: recreated by pulling
+/var/lib/docker/overlay2
+/var/lib/docker/buildkit
+*/buildkit
+# Noise
+*/logs
+*/tmp
+*.log
+# Database data volumes: a live copy is inconsistent, we back up the dumps instead.
+# Adjust to match your volume names (docker volume ls).
+/var/lib/docker/volumes/*pgdata*
+/var/lib/docker/volumes/*postgres*
+/var/lib/docker/volumes/*mariadb*
+/var/lib/docker/volumes/*mysql*
+/var/lib/docker/volumes/backingFsBlockDev

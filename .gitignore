@@ -1,0 +1,3 @@
+config/restic.env
+demo/repo/
+demo/data/
